@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "API Hub · 樱雾收藏室",
+  "short_name": "API Hub",
+  "description": "把常用 API 中转站收纳在一起",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf4f6",
+  "theme_color": "#f8e9ef",
+  "icons": [
+    {"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}

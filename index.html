@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8e9ef">
+<meta name="description" content="私人 API 中转站收纳工具，轻松整理、快速复制。">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="API Hub">
+<title>API Hub · 樱雾收藏室</title>
+<style>
+:root{
+ --bg:#faf7f8;--ink:#51464d;--muted:#9b8d94;--pink:#d79ab1;--pink2:#f2dfe7;
+ --rose:#b77d95;--line:#eee5e9;--glass:rgba(255,255,255,.78);
+ --shadow:0 5px 18px rgba(92,65,78,.045);--soft:#fffdfd;--deep:#8e6178;
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:ui-rounded,"SF Pro Rounded","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+ background:linear-gradient(180deg,#fcf9fa 0%,#f8f4f6 100%);background-attachment:fixed}
+button,input,textarea{font:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.shell{width:min(100%,720px);margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 17px calc(30px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 22px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:#f8e9ef;border:1px solid #f1e1e8;font-size:19px}
+h1{font-size:25px;letter-spacing:-.7px;margin:0;color:#604e58;font-weight:760}
+.tagline{font-size:10px;letter-spacing:1.2px;color:#a99aa1;margin-top:2px}
+.local{font-size:10px;color:#9c7c8b;background:#fff;border:1px solid #f0e7eb;padding:7px 10px;border-radius:20px}
+.hero{position:relative;overflow:hidden;border-radius:19px;padding:18px 17px;margin-bottom:15px;background:#fff;border:1px solid #f0e8ec;box-shadow:var(--shadow)}
+.hero:after{display:none}
+.hero-kicker{font-size:10px;color:#b08c9c;letter-spacing:1.2px}
+.hero-title{font-size:18px;font-weight:720;margin:6px 0 4px;color:#66515d}
+.hero-desc{font-size:11px;color:#a2949b}
+.stats{display:flex;gap:8px;margin-top:13px}
+.stat{padding:7px 11px;border-radius:11px;background:#fbf6f8;border:1px solid #f4ebef;min-width:78px}
+.stat strong{display:block;font-size:16px;color:#9b7185}.stat span{font-size:10px;color:#a99aa1}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}
+.btn{border:1px solid #eee3e9;background:#fff;color:#806b76;border-radius:11px;padding:9px 12px;font-size:11px;font-weight:650;box-shadow:none;transition:.15s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:#dba8bd;color:#fff;border-color:#dba8bd;box-shadow:0 3px 9px #dba8bd30}
+.btn.ghost{background:#fff}
+.btn.danger{color:#bd8293}
+.searchbox{position:relative;margin:13px 0 16px}
+.searchbox span{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.55}
+.search{width:100%;padding:13px 14px 13px 40px;border:1px solid #eee6ea;background:#fff;border-radius:13px;color:var(--ink);outline:none;box-shadow:none}
+.search:focus,.field:focus{border-color:#dca9bd;box-shadow:0 0 0 3px #f2e2e9}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:18px 3px 10px}
+.sectionhead strong{font-size:14px;color:#66515d}.count{font-size:10px;color:#a99aa1}
+.site{position:relative;margin:0 0 10px;padding:14px 14px 12px;border-radius:15px;background:#fff;border:1px solid #f0e8ec;box-shadow:var(--shadow)}
+.site:before{display:none}
+.sitehead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.namewrap{min-width:0}.sitename{font-size:14px;font-weight:720;color:#66515d;overflow-wrap:anywhere}
+.subnote{font-size:10px;color:#a99aa1;margin-top:3px}
+.star{border:1px solid #f0e8ec;background:#fff;border-radius:10px;width:33px;height:33px;color:#c4aab5;font-size:18px}
+.star.on{color:#c58b54;background:#fffaf2}
+.data{margin-top:11px;display:grid;grid-template-columns:1fr;gap:8px}
+.dataitem{min-width:0}.label{font-size:9px;color:#a99aa1;margin-bottom:3px;letter-spacing:.5px}
+.valrow{display:flex;align-items:center;gap:7px}.value{font-size:11px;color:#71636b;overflow-wrap:anywhere;word-break:break-all;min-width:0;flex:1}
+.keyval{letter-spacing:1.1px;color:#a99aa1}
+.mini{border:1px solid #eee4e9;background:#fcf9fa;color:#967487;border-radius:8px;padding:6px 8px;font-size:10px;white-space:nowrap}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px;padding-top:10px;border-top:1px solid #f3edf0}
+.actions .btn{padding:7px 9px;font-size:10px;box-shadow:none}
+.actions .all{background:#f8edf1;border-color:#f8edf1;color:#956d80}
+.empty{border:1px dashed #e8d9e0;border-radius:15px;padding:25px 14px;text-align:center;background:#fff;color:#a18e98}
+.empty .flower{font-size:24px;margin-bottom:6px}
+.footer{text-align:center;color:#b1a3aa;font-size:10px;padding:16px 8px}
+.overlay{position:fixed;inset:0;z-index:5;background:rgba(66,48,57,.20);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.modal{width:min(100%,550px);max-height:92vh;overflow:auto;border-radius:20px;padding:18px;background:#fff;border:1px solid #f1e8ec;box-shadow:0 16px 45px #60445420}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.modal h2{margin:0;color:#66515d;font-size:17px}
+.close{border:0;background:#f8eff3;color:#987589;border-radius:10px;padding:8px 10px;font-size:11px}
+label{display:block;font-size:11px;color:#9d8993;margin:12px 0 6px}
+.field{width:100%;border:1px solid #ece3e8;border-radius:11px;background:#fff;padding:11px;color:#62535c;outline:none;font-size:12px}
+textarea.field{resize:vertical}
+.formactions{display:flex;gap:8px;margin-top:15px}.formactions button{flex:1}
+.hint{font-size:10px;color:#ad9da5;line-height:1.6;margin-top:11px}
+.hidden{display:none!important}
+.toast{position:fixed;z-index:10;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:9px 15px;border-radius:24px;background:#725b68;color:white;font-size:11px;box-shadow:0 6px 18px #60445430;white-space:nowrap}
+.backupbar{display:flex;gap:7px;flex-wrap:wrap}
+@media(min-width:600px){.shell{padding-top:32px}.data{grid-template-columns:1fr}.overlay{align-items:center}.site{padding:15px 16px}.hero{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+ <header class="top">
+  <div class="brand"><div class="logo">🌸</div><div><h1>API Hub</h1><div class="tagline">MY LITTLE API COLLECTION</div></div></div>
+  <div class="local">♡ 仅保存在本机</div>
+ </header>
+ <section class="hero">
+  <div class="hero-kicker">A LITTLE SPACE FOR YOUR APIS</div>
+  <div class="hero-title">把喜欢的中转站，收好一点 ✧</div>
+  <div class="hero-desc">简单整理 · 随手复制 · 不用来回翻网页</div>
+  <div class="stats">
+   <div class="stat"><strong id="totalCount">0</strong><span>个中转站</span></div>
+   <div class="stat"><strong id="favCount">0</strong><span>个常用收藏</span></div>
+  </div>
+ </section>
+ <div class="toolbar backupbar">
+  <button class="btn primary" id="addBtn">＋ 添加中转站</button>
+  <button class="btn" id="exportBtn">导出备份</button>
+  <button class="btn" id="importBtn">导入备份</button>
+  <input id="importFile" type="file" accept=".json,application/json" class="hidden">
+ </div>
+ <div class="searchbox"><span>⌕</span><input id="search" class="search" placeholder="搜索名称、网址或备注……"></div>
+ <div class="sectionhead"><strong>我的中转站 <span style="font-size:12px">✿</span></strong><span class="count" id="countLabel">0 个站点</span></div>
+ <section id="sites"></section>
+ <div class="footer">Made with ♡ · API Hub 1.1<br>你的资料保存在当前浏览器中，请记得备份。</div>
+</main>
+
+<div id="modalOverlay" class="overlay hidden">
+ <section class="modal">
+  <div class="modalhead"><h2 id="formTitle">添加中转站</h2><button class="close" id="closeModal">✕ 关闭</button></div>
+  <input type="hidden" id="editId">
+  <label for="name">中转站名称 <span style="color:#d48ba7">*</span></label>
+  <input class="field" id="name" maxlength="80" placeholder="例如：我的常用中转站">
+  <label for="url">接口网址 / Base URL <span style="color:#d48ba7">*</span></label>
+  <input class="field" id="url" inputmode="url" placeholder="https://api.example.com/v1">
+  <label for="key">API Key <span style="color:#d48ba7">*</span></label>
+  <input class="field" id="key" type="password" autocomplete="off" placeholder="粘贴你的 API Key">
+  <label for="remark">小备注（选填）</label>
+  <textarea class="field" id="remark" rows="2" maxlength="300" placeholder="例如：主力站、倍率、充值说明……"></textarea>
+  <div class="formactions"><button class="btn primary" id="saveBtn">保存这份资料</button><button class="btn" id="cancelBtn">取消</button></div>
+  <div class="hint">小提示：API Key 会保存在当前浏览器本地，不会上传到 API Hub 服务器。请不要在公用设备上保存真实密钥。</div>
+ </section>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const STORAGE_KEY='api_hub_local_v11';
+let sites=[];
+const $=id=>document.getElementById(id);
+function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),2100)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function load(){try{const raw=localStorage.getItem(STORAGE_KEY);sites=raw?JSON.parse(raw):[];if(!Array.isArray(sites))sites=[]}catch(e){sites=[];toast('本地数据读取失败，请尝试导入备份')}}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(sites));return true}catch(e){toast('保存失败：浏览器存储空间不足');return false}}
+function render(){
+ const q=$('search').value.trim().toLowerCase();
+ const filtered=sites.filter(s=>[s.name,s.url,s.remark].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b.favorite===true)-(a.favorite===true)||String(a.name).localeCompare(String(b.name),'zh-CN'));
+ $('totalCount').textContent=sites.length;$('favCount').textContent=sites.filter(s=>s.favorite).length;$('countLabel').textContent=sites.length+' 个站点';
+ if(!filtered.length){$('sites').innerHTML=`<div class="empty"><div class="flower">🌷</div><strong>${sites.length?'没有找到相关站点':'这里还空空的呢'}</strong><div style="font-size:11px;margin-top:6px">${sites.length?'换个关键词试试看':'添加你的第一个中转站，把它们好好收起来吧。'}</div></div>`;return}
+ $('sites').innerHTML=filtered.map(s=>`<article class="site">
+  <div class="sitehead"><div class="namewrap"><div class="sitename">${esc(s.name)}</div><div class="subnote">${s.favorite?'✦ 已加入常用':'API 中转站'}${s.remark?' · '+esc(s.remark):''}</div></div><button class="star ${s.favorite?'on':''}" data-act="fav" data-id="${s.id}" aria-label="收藏">${s.favorite?'★':'☆'}</button></div>
+  <div class="data">
+   <div class="dataitem"><div class="label">BASE URL</div><div class="valrow"><div class="value">${esc(s.url)}</div><button class="mini" data-act="copyurl" data-id="${s.id}">复制</button></div></div>
+   <div class="dataitem"><div class="label">API KEY</div><div class="valrow"><div class="value keyval">${s.showKey?esc(s.key):'••••••••••••••••'}</div><button class="mini" data-act="togglekey" data-id="${s.id}">${s.showKey?'隐藏':'显示'}</button><button class="mini" data-act="copykey" data-id="${s.id}">复制</button></div></div>
+  </div>
+  <div class="actions"><button class="btn all" data-act="copyall" data-id="${s.id}">♡ 一键复制全部</button><button class="btn" data-act="edit" data-id="${s.id}">编辑</button><button class="btn danger" data-act="delete" data-id="${s.id}">删除</button></div>
+ </article>`).join('');
+}
+function openForm(s){$('formTitle').textContent=s?'编辑中转站':'添加中转站';$('editId').value=s?.id||'';$('name').value=s?.name||'';$('url').value=s?.url||'';$('key').value=s?.key||'';$('remark').value=s?.remark||'';$('modalOverlay').classList.remove('hidden');setTimeout(()=>$('name').focus(),80)}
+function closeForm(){$('modalOverlay').classList.add('hidden')}
+async function copy(text){try{await navigator.clipboard.writeText(text);toast('已经复制好啦 ♡')}catch(e){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}t.remove();toast(ok?'已经复制好啦 ♡':'复制失败，请检查浏览器剪贴板权限')}}
+$('sites').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-act]');if(!b)return;const s=sites.find(x=>x.id===b.dataset.id);if(!s)return;
+ switch(b.dataset.act){
+ case'fav':s.favorite=!s.favorite;save();render();break;
+ case'togglekey':s.showKey=!s.showKey;render();break;
+ case'copyurl':copy(s.url);break;
+ case'copykey':copy(s.key);break;
+ case'copyall':copy(`名称：${s.name}\n接口网址：${s.url}\nAPI Key：${s.key}`);break;
+ case'edit':openForm(s);break;
+ case'delete':if(confirm(`确定删除「${s.name}」吗？`)){sites=sites.filter(x=>x.id!==s.id);save();render();toast('已经删除啦')}break;
+ }
+});
+$('addBtn').onclick=()=>openForm(null);$('closeModal').onclick=closeForm;$('cancelBtn').onclick=closeForm;
+$('modalOverlay').addEventListener('click',e=>{if(e.target===$('modalOverlay'))closeForm()});
+$('saveBtn').onclick=()=>{
+ const id=$('editId').value,name=$('name').value.trim(),url=$('url').value.trim(),key=$('key').value.trim(),remark=$('remark').value.trim();
+ if(!name||!url||!key){toast('名称、接口网址和 API Key 还没填完整哦');return}
+ try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol))throw 0}catch(e){toast('请填写有效的 http 或 https 接口网址');return}
+ if(id){const s=sites.find(x=>x.id===id);if(s)Object.assign(s,{name,url,key,remark})}
+ else sites.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),name,url,key,remark,favorite:false,showKey:false,createdAt:Date.now()});
+ if(save()){closeForm();render();toast('收好啦，保存成功 ♡')}
+};
+$('search').oninput=render;
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'API Hub',version:1,sites},null,2)],{type:'application/json'});const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download='api-hub-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('备份文件已导出')};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(data.app!=='API Hub'||!Array.isArray(data.sites))throw 0;if(!confirm('导入会替换当前浏览器里的站点列表，确定继续吗？'))return;sites=data.sites.map(s=>({id:s.id||String(Date.now()+Math.random()),name:String(s.name||''),url:String(s.url||''),key:String(s.key||''),remark:String(s.remark||''),favorite:!!s.favorite,showKey:false}));if(save()){render();toast('备份导入成功 ♡')}}catch(err){toast('文件格式不正确，无法导入')}e.target.value=''};
+load();render();
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+</script>
+</body>
+</html>
